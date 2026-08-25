@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>RoadAI India | Smart Pothole Detection</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f4f7fb;
+    color:#172033;
+}
+
+/* HEADER */
+header{
+    background:#071a35;
+    color:white;
+    padding:15px 6%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    font-size:23px;
+    font-weight:bold;
+}
+
+.logo span{
+    color:#00d4ff;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:20px;
+    font-weight:bold;
+}
+
+nav a:hover{
+    color:#00d4ff;
+}
+
+/* HERO */
+.hero{
+    min-height:600px;
+    padding:80px 6%;
+    background:
+    linear-gradient(120deg,#061a36dd,#0066ffcc),
+    url("https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1600&q=80");
+    background-size:cover;
+    background-position:center;
+    color:white;
+    display:flex;
+    align-items:center;
+}
+
+.hero-content{
+    max-width:750px;
+}
+
+.hero h1{
+    font-size:55px;
+    line-height:1.1;
+    margin-bottom:20px;
+}
+
+.hero h1 span{
+    color:#00e5ff;
+}
+
+.hero p{
+    font-size:19px;
+    line-height:1.7;
+    margin-bottom:30px;
+}
+
+.btn{
+    border:none;
+    padding:14px 22px;
+    border-radius:10px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.btn-primary{
+    background:#00d4ff;
+    color:#00152d;
+}
+
+.btn-dark{
+    background:#071a35;
+    color:white;
+}
+
+/* SECTION */
+section{
+    padding:70px 6%;
+}
+
+.title{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.title h2{
+    font-size:35px;
+}
+
+.title p{
+    color:#667085;
+    margin-top:10px;
+}
+
+/* FEATURES */
+.features{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+}
+
+.feature{
+    background:white;
+    padding:25px;
+    border-radius:18px;
+    text-align:center;
+    box-shadow:0 8px 25px rgba(0,0,0,.07);
+}
+
+.feature-icon{
+    font-size:45px;
+    margin-bottom:15px;
+}
+
+.feature h3{
+    margin-bottom:10px;
+}
+
+/* AI SECTION */
+.ai-section{
+    background:#071a35;
+    color:white;
+}
+
+.ai-box{
+    max-width:1000px;
+    margin:auto;
+    background:#10294d;
+    padding:30px;
+    border-radius:20px;
+}
+
+.upload-area{
+    border:2px dashed #00d4ff;
+    border-radius:15px;
+    padding:40px;
+    text-align:center;
+    cursor:pointer;
+}
+
+.upload-area input{
+    display:none;
+}
+
+#preview{
+    width:100%;
+    max-height:400px;
+    object-fit:contain;
+    margin-top:20px;
+    display:none;
+    border-radius:15px;
+}
+
+.ai-result{
+    display:none;
+    margin-top:25px;
+    background:#071a35;
+    padding:25px;
+    border-radius:15px;
+}
+
+.result-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+    margin-top:20px;
+}
+
+.result-card{
+    background:#17385f;
+    padding:20px;
+    border-radius:12px;
+    text-align:center;
+}
+
+.result-card strong{
+    display:block;
+    font-size:28px;
+    color:#00e5ff;
+}
+
+/* REPORT */
+.report-container{
+    max-width:1000px;
+    margin:auto;
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+.form-group{
+    margin-bottom:18px;
+}
+
+.form-group label{
+    display:block;
+    font-weight:bold;
+    margin-bottom:7px;
+}
+
+input,select,textarea{
+    width:100%;
+    padding:13px;
+    border:1px solid #d6dbe4;
+    border-radius:9px;
+    font-size:15px;
+}
+
+textarea{
+    min-height:110px;
+}
+
+.full{
+    grid-column:1/-1;
+}
+
+/* GPS */
+.gps-box{
+    display:flex;
+    gap:10px;
+}
+
+.location-status{
+    margin-top:10px;
+    color:#079455;
+    font-weight:bold;
+}
+
+/* ROAD REPORT */
+.road-report{
+    display:none;
+    margin-top:30px;
+    border:2px solid #e5e9f0;
+    border-radius:15px;
+    overflow:hidden;
+}
+
+.report-header{
+    background:#071a35;
+    color:white;
+    padding:20px;
+}
+
+.report-body{
+    padding:25px;
+}
+
+.info-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+}
+
+.info{
+    background:#f6f8fb;
+    padding:18px;
+    border-radius:10px;
+}
+
+.info small{
+    color:#667085;
+}
+
+.info strong{
+    display:block;
+    margin-top:7px;
+}
+
+/* MAP */
+.map{
+    height:400px;
+    border-radius:18px;
+    background:
+    linear-gradient(35deg,transparent 48%,#fff 49%,#fff 51%,transparent 52%),
+    linear-gradient(120deg,transparent 48%,#fff 49%,#fff 51%,transparent 52%),
+    #b8dcae;
+    position:relative;
+    overflow:hidden;
+}
+
+.pin{
+    position:absolute;
+    width:22px;
+    height:22px;
+    background:#e63946;
+    border-radius:50%;
+    box-shadow:0 0 0 10px rgba(230,57,70,.2);
+}
+
+/* DASHBOARD */
+.dashboard{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+}
+
+.stat{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 8px 25px rgba(0,0,0,.06);
+}
+
+.stat h3{
+    color:#667085;
+}
+
+.stat strong{
+    font-size:35px;
+    display:block;
+    margin-top:10px;
+}
+
+/* TABLE */
+.table-container{
+    overflow-x:auto;
+    background:white;
+    border-radius:15px;
+    padding:15px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th,td{
+    padding:15px;
+    text-align:left;
+    border-bottom:1px solid #eee;
+}
+
+th{
+    background:#071a35;
+    color:white;
+}
+
+.bad{
+    color:#e63946;
+    font-weight:bold;
+}
+
+.good{
+    color:#079455;
+    font-weight:bold;
+}
+
+/* FOOTER */
+footer{
+    background:#071a35;
+    color:white;
+    text-align:center;
+    padding:30px;
+}
+
+@media(max-width:900px){
+
+    .features,
+    .dashboard{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .hero h1{
+        font-size:40px;
+    }
+}
+
+@media(max-width:600px){
+
+    nav{
+        display:none;
+    }
+
+    .features,
+    .dashboard,
+    .form-grid,
+    .info-grid,
+    .result-grid{
+        grid-template-columns:1fr;
+    }
+
+    .hero{
+        min-height:500px;
+    }
+
+    .hero h1{
+        font-size:34px;
+    }
+
+    section{
+        padding:50px 5%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+
+<div class="logo">
+🛣️ Road<span>AI</span> India
+</div>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#ai">AI Detection</a>
+<a href="#report">Report</a>
+<a href="#dashboard">Dashboard</a>
+<a href="#roads">Road Records</a>
+</nav>
+
+</header>
+
+
+<!-- HERO -->
+<section class="hero" id="home">
+
+<div class="hero-content">
+
+<h1>
+भारत की सड़कों को बनाएं
+<span>Smart & Safe</span>
+</h1>
+
+<p>
+सड़क की फोटो खींचिए, GPS Location प्राप्त कीजिए और AI की मदद से
+गड्ढे तथा सड़क की खराब स्थिति की रिपोर्ट तैयार कीजिए।
+</p>
+
+<button class="btn btn-primary"
+onclick="document.getElementById('ai').scrollIntoView()">
+📷 AI से सड़क जांचें
+</button>
+
+</div>
+
+</section>
+
+
+<!-- FEATURES -->
+<section>
+
+<div class="title">
+<h2>RoadAI India कैसे काम करता है?</h2>
+<p>एक फोटो से सड़क की पूरी रिपोर्ट तैयार करने का लक्ष्य</p>
+</div>
+
+<div class="features">
+
+<div class="feature">
+<div class="feature-icon">📷</div>
+<h3>Road Photo</h3>
+<p>सड़क की फोटो कैमरा से लें।</p>
+</div>
+
+<div class="feature">
+<div class="feature-icon">🤖</div>
+<h3>AI Detection</h3>
+<p>AI गड्ढे और सड़क damage detect करेगा।</p>
+</div>
+
+<div class="feature">
+<div class="feature-icon">📍</div>
+<h3>GPS Location</h3>
+<p>सड़क की exact location capture करें।</p>
+</div>
+
+<div class="feature">
+<div class="feature-icon">🏗️</div>
+<h3>Tender Data</h3>
+<p>Verified tender और contractor records दिखाएं।</p>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- AI DETECTION -->
+<section class="ai-section" id="ai">
+
+<div class="title">
+
+<h2>🤖 AI Pothole Detection</h2>
+
+<p style="color:#cbd5e1">
+सड़क की फोटो upload करें और AI analysis शुरू करें
+</p>
+
+</div>
+
+<div class="ai-box">
+
+<label class="upload-area">
+
+<div style="font-size:55px">📷</div>
+
+<h3>Click या Upload Road Photo</h3>
+
+<p>Camera से सड़क की फोटो लें</p>
+
+<input
+type="file"
+id="roadPhoto"
+accept="image/*"
+capture="environment"
+onchange="previewImage(event)"
+>
+
+</label>
+
+<img id="preview">
+
+<br>
+
+<button
+class="btn btn-primary"
+onclick="runAI()"
+id="aiButton"
+style="display:none">
+
+🤖 Analyze Road With AI
+
+</button>
+
+
+<div class="ai-result" id="aiResult">
+
+<h2>AI Analysis Result</h2>
+
+<div class="result-grid">
+
+<div class="result-card">
+<small>Potholes</small>
+<strong id="potholeCount">0</strong>
+</div>
+
+<div class="result-card">
+<small>Severity</small>
+<strong id="severity">--</strong>
+</div>
+
+<div class="result-card">
+<small>Road Condition</small>
+<strong id="condition">--</strong>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- REPORT FORM -->
+<section id="report">
+
+<div class="title">
+
+<h2>📍 Road Report बनाएं</h2>
+
+<p>Photo + GPS + Road Details</p>
+
+</div>
+
+<div class="report-container">
+
+<div class="form-grid">
+
+<div class="form-group">
+
+<label>Road / Area Name</label>
+
+<input
+id="roadName"
+placeholder="जैसे Station Road">
+
+</div>
+
+
+<div class="form-group">
+
+<label>State</label>
+
+<select id="state">
+
+<option>Bihar</option>
+<option>Jharkhand</option>
+<option>Uttar Pradesh</option>
+<option>Maharashtra</option>
+<option>Delhi</option>
+<option>Rajasthan</option>
+<option>Other</option>
+
+</select>
+
+</div>
+
+
+<div class="form-group">
+
+<label>District</label>
+
+<input
+id="district"
+placeholder="District Name">
+
+</div>
+
+
+<div class="form-group">
+
+<label>Road Type</label>
+
+<select id="roadType">
+
+<option>National Highway</option>
+<option>State Highway</option>
+<option>District Road</option>
+<option>Municipal Road</option>
+<option>Village Road</option>
+
+</select>
+
+</div>
+
+
+<div class="form-group full">
+
+<label>📍 GPS Location</label>
+
+<div class="gps-box">
+
+<button
+class="btn btn-dark"
+onclick="getLocation()"
+type="button">
+
+📍 Get My Location
+
+</button>
+
+<input
+id="latitude"
+placeholder="Latitude"
+readonly>
+
+<input
+id="longitude"
+placeholder="Longitude"
+readonly>
+
+</div>
+
+<div
+class="location-status"
+id="locationStatus">
+
+Location अभी capture नहीं हुई है
+
+</div>
+
+</div>
+
+
+<div class="form-group full">
+
+<label>Problem Description</label>
+
+<textarea
+id="description"
+placeholder="सड़क में कितने गड्ढे हैं, पानी जमा है या सड़क टूट चुकी है...">
+</textarea>
+
+</div>
+
+</div>
+
+<br>
+
+<button
+class="btn btn-primary"
+onclick="generateReport()">
+
+🚀 Generate Complete Road Report
+
+</button>
+
+
+<!-- GENERATED REPORT -->
+
+<div class="road-report" id="roadReport">
+
+<div class="report-header">
+
+<h2>🛣️ RoadAI India — Road Report</h2>
+
+<p id="reportID"></p>
+
+</div>
+
+<div class="report-body">
+
+<div class="info-grid">
+
+<div class="info">
+<small>Road</small>
+<strong id="rRoad"></strong>
+</div>
+
+<div class="info">
+<small>State</small>
+<strong id="rState"></strong>
+</div>
+
+<div class="info">
+<small>District</small>
+<strong id="rDistrict"></strong>
+</div>
+
+<div class="info">
+<small>AI Potholes</small>
+<strong id="rPotholes"></strong>
+</div>
+
+<div class="info">
+<small>Severity</small>
+<strong id="rSeverity"></strong>
+</div>
+
+<div class="info">
+<small>Road Condition</small>
+<strong id="rCondition"></strong>
+</div>
+
+</div>
+
+<hr style="margin:25px 0">
+
+<h3>🏗️ Construction & Tender Information</h3>
+
+<br>
+
+<div class="info-grid">
+
+<div class="info">
+<small>Contractor</small>
+<strong id="contractor">
+Verified data required
+</strong>
+</div>
+
+<div class="info">
+<small>Tender Amount</small>
+<strong id="tender">
+Verified data required
+</strong>
+</div>
+
+<div class="info">
+<small>Construction Date</small>
+<strong id="construction">
+Verified data required
+</strong>
+</div>
+
+<div class="info">
+<small>Completion Date</small>
+<strong id="completion">
+Verified data required
+</strong>
+</div>
+
+<div class="info">
+<small>Warranty</small>
+<strong id="warranty">
+Verified data required
+</strong>
+</div>
+
+<div class="info">
+<small>Maintenance</small>
+<strong id="maintenance">
+Verified data required
+</strong>
+</div>
+
+</div>
+
+<br>
+
+<div class="info">
+
+<small>GPS Coordinates</small>
+
+<strong id="rGPS">
+Not available
+</strong>
+
+</div>
+
+<br>
+
+<p>
+<b>Important:</b>
+Contractor और Tender information को production application में
+verified government/public records से प्राप्त किया जाना चाहिए।
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- DASHBOARD -->
+<section id="dashboard">
+
+<div class="title">
+
+<h2>📊 Road Dashboard</h2>
+
+<p>Road condition monitoring</p>
+
+</div>
+
+<div class="
